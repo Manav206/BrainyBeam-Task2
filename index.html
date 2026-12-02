@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARCHIVE — Curated Atelier</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="app" role="application" aria-label="ARCHIVE mobile store">
+        <!-- Splash Screen -->
+        <div id="splash" class="scr" aria-hidden="true">
+            <div class="dia"></div>
+            <h1>ARCHIVE</h1>
+            <small>CURATED &nbsp;EST. MMXXVI</small>
+            <div class="bar"><i></i></div>
+        </div>
+
+        <!-- Auth: Sign In Screen -->
+        <div id="login" class="scr hidden" role="region" aria-label="Sign in">
+            <div class="logo" aria-hidden="true"><b></b></div>
+            <h2 class="big">WELCOME BACK</h2>
+            <p class="sub">Access your curated archive</p>
+
+            <form id="login-form" novalidate style="width:100%">
+                <div class="f">
+                    <label for="em">EMAIL OR MOBILE</label>
+                    <div class="in" id="eb">
+                        <input id="em" type="text" autocomplete="username" placeholder="demo@archive.com or 10-digit mobile">
+                    </div>
+                    <div class="err-t" id="ee" role="alert"></div>
+                </div>
+                <div class="f">
+                    <label for="pw">PASSWORD</label>
+                    <div class="in" id="pb">
+                        <input id="pw" type="password" autocomplete="current-password" placeholder="min 6 characters">
+                        <button class="lk" id="sh" type="button" aria-label="Toggle password visibility">SHOW</button>
+                    </div>
+                    <div class="err-t" id="pe" role="alert"></div>
+                </div>
+                <div class="row">
+                    <label style="display:flex;align-items:center;gap:6px;cursor:pointer">
+                        <input type="checkbox" id="rm" checked style="width:14px;height:14px"> Remember me
+                    </label>
+                    <button class="lk" type="button" data-a="forgot">Forgot password?</button>
+                </div>
+                <button class="btn" id="si" type="submit" style="margin-top:22px">SIGN IN</button>
+            </form>
+
+            <div class="div">OR CONTINUE WITH</div>
+            <div class="row" style="gap:16px">
+                <button class="out" type="button" data-a="social">APPLE</button>
+                <button class="out" type="button" data-a="social">GOOGLE</button>
+            </div>
+            <p style="font-size:12px;margin-top:16px">
+                New here?
+                <button class="lk" type="button" style="text-decoration:underline" data-a="go-signup">Create account</button>
+            </p>
+        </div>
+
+        <!-- Auth: Sign Up Screen -->
+        <div id="signup" class="scr hidden" role="region" aria-label="Create account">
+            <div class="auth-top">
+                <button class="bk" type="button" data-a="go-login" aria-label="Back to sign in">←</button>
+                <span>CREATE ACCOUNT</span>
+                <span style="width:22px"></span>
+            </div>
+            <h2 class="big" style="font-size:26px">JOIN ARCHIVE</h2>
+            <p class="sub">Curated objects for the modern atelier</p>
+
+            <form id="signup-form" novalidate style="width:100%">
+                <div class="f">
+                    <label for="su-name">FULL NAME</label>
+                    <div class="in" id="su-nb">
+                        <input id="su-name" type="text" autocomplete="name" placeholder="Alex Mercer">
+                    </div>
+                    <div class="err-t" id="su-ne" role="alert"></div>
+                </div>
+                <div class="f">
+                    <label for="su-em">EMAIL ADDRESS</label>
+                    <div class="in" id="su-eb">
+                        <input id="su-em" type="email" autocomplete="email" placeholder="you@example.com">
+                    </div>
+                    <div class="err-t" id="su-ee" role="alert"></div>
+                </div>
+                <div class="f">
+                    <label for="su-pw">PASSWORD</label>
+                    <div class="in" id="su-pb">
+                        <input id="su-pw" type="password" autocomplete="new-password" placeholder="min 6 characters">
+                    </div>
+                    <div class="err-t" id="su-pe" role="alert"></div>
+                </div>
+                <div class="f">
+                    <label for="su-cpw">CONFIRM PASSWORD</label>
+                    <div class="in" id="su-cpb">
+                        <input id="su-cpw" type="password" autocomplete="new-password" placeholder="re-enter password">
+                    </div>
+                    <div class="err-t" id="su-cpe" role="alert"></div>
+                </div>
+                <button class="btn" type="submit" style="margin-top:10px">CREATE ACCOUNT</button>
+            </form>
+
+            <p style="font-size:12px;margin-top:16px">
+                Already have an account?
+                <button class="lk" type="button" style="text-decoration:underline" data-a="go-login">Sign in</button>
+            </p>
+        </div>
+
+        <!-- Auth: Forgot Password (Simulated OTP) Screen -->
+        <div id="forgot" class="scr hidden" role="region" aria-label="Reset password">
+            <div class="auth-top">
+                <button class="bk" type="button" data-a="go-login" aria-label="Back to sign in">←</button>
+                <span>RESET PASSWORD</span>
+                <span style="width:22px"></span>
+            </div>
+            <h2 class="big" style="font-size:26px">RECOVER ACCESS</h2>
+            <p class="sub">Verify via simulated one-time code</p>
+
+            <div id="fp-step1" style="width:100%">
+                <div class="f">
+                    <label for="fp-em">REGISTERED EMAIL OR MOBILE</label>
+                    <div class="in" id="fp-eb">
+                        <input id="fp-em" type="text" placeholder="demo@archive.com">
+                    </div>
+                    <div class="err-t" id="fp-ee" role="alert"></div>
+                </div>
+                <button class="btn" id="fp-send" type="button" style="margin-top:10px">SEND OTP</button>
+            </div>
+
+            <div id="fp-step2" class="hidden" style="width:100%">
+                <div id="fp-otp-banner" class="otp-banner" role="status"></div>
+                <div class="f">
+                    <label for="fp-otp">4-DIGIT OTP</label>
+                    <div class="in" id="fp-ob">
+                        <input id="fp-otp" type="text" inputmode="numeric" maxlength="4" placeholder="Enter 4-digit code">
+                    </div>
+                    <div class="err-t" id="fp-oe" role="alert"></div>
+                </div>
+                <div class="f">
+                    <label for="fp-npw">NEW PASSWORD</label>
+                    <div class="in" id="fp-npb">
+                        <input id="fp-npw" type="password" placeholder="min 6 characters">
+                    </div>
+                    <div class="err-t" id="fp-npe" role="alert"></div>
+                </div>
+                <button class="btn" id="fp-reset" type="button" style="margin-top:10px">UPDATE PASSWORD</button>
+            </div>
+        </div>
+
+        <!-- Main App Shell -->
+        <div id="shell" class="scr hidden">
+            <div id="ptr" aria-hidden="true"><span class="ptr-dot"></span><span id="ptr-txt">Pull to refresh</span></div>
+            <main id="view" tabindex="-1"></main>
+            <nav id="nav" aria-label="Primary navigation"></nav>
+        </div>
+
+        <!-- Bottom Sheet Container (Filters, etc.) -->
+        <div id="sheet-wrap" class="sheet-wrap hidden" role="dialog" aria-modal="true" aria-label="Filter options">
+            <div class="sheet-backdrop" data-a="close-sheet"></div>
+            <div id="sheet" class="sheet"></div>
+        </div>
+
+        <!-- Toast Notification -->
+        <div id="toast" role="status" aria-live="polite"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
